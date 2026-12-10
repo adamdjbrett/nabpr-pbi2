@@ -17,6 +17,7 @@ function minifyCSS(source, minifier = inlineCSS) {
 
 export function addOptimization(config) {
   let styles;
+  let icons;
   const includes = "src/_includes/";
   config.on("eleventy.before", async () => {
     styles = await Promise.all([
@@ -24,6 +25,12 @@ export function addOptimization(config) {
       readFile(includes + "site.css", "utf8"),
       readFile(includes + "minimal-mistakes-dark.css", "utf8"),
     ]);
+    const sprite = load(await readFile("src/assets/icons/font-awesome.svg", "utf8"), { xml: true });
+    icons = new Map(sprite("symbol").toArray().map((node) => {
+      const id = node.attribs.id;
+      sprite(node).attr("id", `home-icon-${id}`);
+      return [id, sprite.xml(node)];
+    }));
   });
 
   config.addTransform("minify-output", async function (content) {
@@ -38,6 +45,16 @@ export function addOptimization(config) {
       if (hostname === "nabpr.org" || hostname.endsWith(".nabpr.org") || $(anchor).closest(".page__share, .page__footer").length) return;
       $(anchor).append('<svg class="icon external-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/font-awesome.svg#external-link-alt"></use></svg>');
     });
+    if (this.page.url === "/") {
+      const symbols = new Set();
+      $('use[href^="/assets/icons/font-awesome.svg#"]').each((_, node) => {
+        const id = node.attribs.href.split("#")[1];
+        if (!icons.has(id)) return;
+        symbols.add(icons.get(id));
+        $(node).attr("href", `#home-icon-${id}`);
+      });
+      $("body").prepend(`<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">${[...symbols].join("")}</svg>`);
+    }
     content = $.html();
     const [theme, site, dark] = styles;
     const critical = await new PurgeCSS().purge({

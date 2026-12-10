@@ -85,6 +85,23 @@ search.addEventListener("click", (event) => {
 });
 search.addEventListener("close", () => searchToggle.focus());
 
+const publicationCover = document.querySelector("#homepage-publication-cover");
+if (publicationCover) {
+  const nearViewport = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    publicationCover.replaceWith(publicationCover.content);
+    nearViewport.disconnect();
+  }, { rootMargin: "100px" });
+  nearViewport.observe(publicationCover.parentElement);
+}
+
+const homepageManifest = document.querySelector("#homepage-manifest");
+if (homepageManifest) {
+  window.addEventListener("load", () => {
+    requestAnimationFrame(() => homepageManifest.replaceWith(homepageManifest.content));
+  }, { once: true });
+}
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(console.error));
 }

@@ -13,7 +13,7 @@ npm run build
 npm run check
 ```
 
-The preview starts at [localhost:8080](http://localhost:8080/). Build Awesome tries the next available port if 8080 is occupied. Deploy the `_site` directory. Netlify uses `netlify.toml` and `_redirects`. Apache can use the generated `.htaccess`.
+The preview starts at [localhost:8080](http://localhost:8080/). Build Awesome tries the next available port if 8080 is occupied. The preview compresses text responses and rebuilds when files change. Set `PBI_LIVE_RELOAD=1` to also refresh open browser tabs. Deploy the `_site` directory. Netlify uses `netlify.toml` and `_redirects`. Apache can use the generated `.htaccess`.
 
 Content and templates live under `src`. Site identity, navigation, contacts, publication data, and design tokens live in `src/_data` as YAML. Book details remain at their ISBN URLs. The build minifies HTML, CSS, and JavaScript, creates responsive WebP variants, and generates Pagefind's index. Search loads on demand and opens with the search button, Cmd+K, or Ctrl+K.
 

@@ -1,8 +1,9 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { dirname, resolve } from "node:path";
-import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
+import { dirname, join, resolve } from "node:path";
+import Image, { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import { load } from "cheerio";
+import compression from "compression";
 import MarkdownIt from "markdown-it";
 import anchor from "markdown-it-anchor";
 import { load as parseYAML } from "js-yaml";
@@ -21,10 +22,29 @@ markdown.use(anchor, {
 });
 
 export default function (config) {
+  config.setServerOptions({
+    liveReload: process.env.PBI_LIVE_RELOAD === "1",
+    serverThread: false,
+    middleware: [compression()],
+  });
   config.setLibrary("md", markdown);
   config.addShortcode("email", emailLink);
   config.addShortcode("icon", (name, classes = "") =>
     `<svg class="icon svg-inline--fa ${classes}" aria-hidden="true" focusable="false"><use href="/assets/icons/font-awesome.svg#${name}"></use></svg>`);
+  config.addAsyncShortcode("homepageCover", async function (isbn) {
+    const urlPath = "/assets/responsive/";
+    const metadata = await Image(`src/assets/images/${isbn}.webp`, {
+      outputDir: join(dirname(this.page.outputPath), urlPath),
+      urlPath,
+      widths: [120, 180, 240, 270, 300, 330, 360],
+      formats: ["webp"],
+      sharpWebpOptions: { quality: 29, effort: 6 },
+    });
+    return Image.generateHTML(metadata, {
+      alt: "", loading: "lazy", decoding: "async", "eleventy:ignore": "",
+      sizes: "auto, (max-width: 30em) 25vw, 7.5rem",
+    });
+  });
   config.addDataExtension("yml", parseYAML);
   config.addGlobalData("buildId", process.env.DEPLOY_ID || Date.now().toString(36));
   config.addGlobalData("webmentionEndpoint", process.env.PBI_WEBMENTION_ENDPOINT || null);

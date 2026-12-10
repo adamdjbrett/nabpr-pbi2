@@ -62,6 +62,7 @@
 }
 .new-publication { display: flex; align-items: start; gap: 1em; }
 .new-publication img { width: 7.5rem; max-width: 25vw; margin: 0; }
+.new-publication__cover { width: min(7.5rem, 25vw); aspect-ratio: 2 / 3; }
 .new-publication h2 { margin-top: 0; }
 .toc__menu .toc-child a { padding-left: 1.5rem; }
 

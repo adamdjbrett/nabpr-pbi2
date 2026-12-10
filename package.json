@@ -16,6 +16,7 @@
     "@awesome.me/buildawesome": "4.0.0-alpha.12",
     "cheerio": "1.2.0",
     "clean-css": "5.3.3",
+    "compression": "1.8.2",
     "html-minifier-terser": "7.2.0",
     "js-yaml": "4.3.3",
     "markdown-it": "14.2.0",

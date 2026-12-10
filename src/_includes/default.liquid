@@ -11,7 +11,12 @@
   <link rel="icon" type="image/webp" href="/assets/images/favicon.webp" sizes="48x48">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon-180x180-precomposed.png" sizes="180x180">
   <link rel="mask-icon" href="/assets/images/safari-pinned-tab.svg" color="{{ tokens.dark.background }}">
-  <link rel="manifest" href="/assets/images/site.webmanifest">
+  {% if page.url == '/' %}
+    <template id="homepage-manifest"><link rel="manifest" href="/assets/images/site.webmanifest"></template>
+    <noscript><link rel="manifest" href="/assets/images/site.webmanifest"></noscript>
+  {% else %}
+    <link rel="manifest" href="/assets/images/site.webmanifest">
+  {% endif %}
   <meta name="theme-color" content="{{ tokens.light.background }}">
   {% assign description = excerpt | default: site.description | strip_html | strip_newlines | strip %}
   {% assign canonical = site.url | append: page.url %}

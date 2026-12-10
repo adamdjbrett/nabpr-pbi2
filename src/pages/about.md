@@ -1,6 +1,7 @@
 ---
 permalink: /about/
 title: "About"
+classes: about-page
 excerpt: "Perspectives on Baptist Identities."
 tagline: "The National Association of Baptist Professors of Religion is proud to collaborate with Mercer University Press."
 header:

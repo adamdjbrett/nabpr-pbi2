@@ -2,6 +2,7 @@
 layout: default.liquid
 ---
 <main id="main" tabindex="-1">
+  {% if breadcrumbs %}{% render 'breadcrumbs.liquid', title: title %}{% endif %}
   <div class="archive{% if page.url == '/books/' %} h-feed{% endif %}">
     <h1 id="page-title" class="page__title{% if page.url == '/books/' %} p-name{% endif %}">{{ title | escape }}</h1>
     {{ content }}

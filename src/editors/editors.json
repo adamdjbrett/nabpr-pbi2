@@ -2,5 +2,6 @@
   "layout": "single.liquid",
   "permalink": "/editors/{{ page.fileSlug }}/",
   "tags": ["editors"],
+  "breadcrumbParent": { "title": "Editorial Board", "url": "/editorial-board/" },
   "share": true
 }

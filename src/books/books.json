@@ -2,5 +2,6 @@
   "layout": "single.liquid",
   "permalink": "/books/{{ page.fileSlug }}/",
   "tags": ["book"],
+  "breadcrumbParent": { "title": "Books", "url": "/books/" },
   "share": true
 }

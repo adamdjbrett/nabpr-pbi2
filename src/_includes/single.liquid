@@ -22,6 +22,7 @@ layoutClass: single
   {% endif %}
   <article class="page{% if bookAuthor or inReplyTo %} h-entry{% endif %}">
     <div class="page__inner-wrap">
+      {% if breadcrumbParent %}{% render 'breadcrumbs.liquid', title: title, parent: breadcrumbParent %}{% endif %}
       {% unless header.overlay_image %}<header><h1 id="page-title" class="page__title{% if bookAuthor or inReplyTo %} p-name{% endif %}">{{ title | escape }}</h1></header>{% endunless %}
       <section class="page__content{% if bookAuthor or inReplyTo %} e-content{% endif %}">
         {% if toc %}

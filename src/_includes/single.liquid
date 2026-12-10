@@ -1,0 +1,89 @@
+---
+layout: default.liquid
+layoutClass: single
+---
+{% render 'hero.liquid', header: header, title: title, tagline: tagline, excerpt: excerpt %}
+<main id="main" tabindex="-1">
+  {% if sidebar %}
+    <aside class="sidebar sticky">
+      {% for section in sidebar %}
+        {% if section.image %}<img src="{{ section.image }}" alt="{{ section.image_alt | escape }}" eleventy:widths="160,320,400" sizes="(min-width: 1024px) 220px, 320px">{% endif %}
+        <h3>{{ section.title }}</h3>
+        {{ section.text | markdown }}
+        {% if section.nav %}
+          <nav id="ac-toc" class="nav__list" aria-label="{{ section.title | escape }}">
+            <ul class="nav__items">
+              {% for item in navigation[section.nav] %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}
+            </ul>
+          </nav>
+        {% endif %}
+      {% endfor %}
+    </aside>
+  {% endif %}
+  <article class="page{% if bookAuthor or inReplyTo %} h-entry{% endif %}">
+    <div class="page__inner-wrap">
+      {% unless header.overlay_image %}<header><h1 id="page-title" class="page__title{% if bookAuthor or inReplyTo %} p-name{% endif %}">{{ title | escape }}</h1></header>{% endunless %}
+      <section class="page__content{% if bookAuthor or inReplyTo %} e-content{% endif %}">
+        {% if toc %}
+          <aside class="sidebar__right">
+            <nav class="toc" aria-label="On this page">
+              <header><h4 class="nav__title">{% icon "file-alt" %} On this page</h4></header>
+              <ul class="toc__menu">
+                {% assign headings = content | tocHeadings %}
+                {% for heading in headings %}
+                  <li{% if heading.nested %} class="toc-child"{% endif %}><a href="#{{ heading.id }}">{{ heading.text | escape }}</a></li>
+                {% endfor %}
+              </ul>
+            </nav>
+          </aside>
+        {% endif %}
+        {% if bookAuthor %}
+          <a class="book-cover-link" href="/assets/covers/{{ page.fileSlug }}.jpg" aria-label="View full-size cover of {{ title | escape }}">
+            <img src="/assets/images/{{ page.fileSlug }}.webp" alt="Cover of {{ title | escape }}" class="align-center book-cover u-photo" eleventy:widths="160,240,320,420,480,550,640,840,960,1000" sizes="(min-width: 80em) 550px, (min-width: 64em) 500px, (min-width: 48em) 450px, (max-width: 27em) 92vw, 400px" loading="eager">
+          </a>
+        {% endif %}
+        {% if inReplyTo %}
+          <p>In reply to <a class="u-in-reply-to" rel="in-reply-to" href="{{ inReplyTo.url | escape }}">{{ inReplyTo.title | escape }}</a></p>
+          <a class="u-url u-uid" href="{{ page.url }}" hidden>Permalink</a>
+          {% if publishedOn %}<time class="dt-published" datetime="{{ publishedOn }}" hidden>{{ publishedOn }}</time>{% endif %}
+        {% endif %}
+        {{ content }}
+        {% assign mentions = webmentions[page.url] %}
+        {% if mentions.size > 0 %}
+          <section aria-labelledby="webmentions-title">
+            <h2 id="webmentions-title">Webmentions</h2>
+            <ul>{% for mention in mentions %}<li><a href="{{ mention.url | escape }}" rel="ugc nofollow">{{ mention.title | escape }}</a></li>{% endfor %}</ul>
+          </section>
+        {% endif %}
+        {% if bookAuthor %}
+          {% assign retail = books[page.fileSlug] %}
+          <a class="u-url u-uid" href="{{ page.url }}" hidden>Permalink</a>
+          <time class="dt-published" datetime="{{ retail.publishedOn }}" hidden>{{ retail.publishedOn }}</time>
+          {% for contributor in retail.contributors %}
+            <span class="p-author h-card" hidden><span class="p-name">{{ contributor | escape }}</span></span>
+          {% endfor %}
+          {% assign legacy_heading = title | strip | downcase %}
+          <h3 id="{{ legacy_heading | legacySlug }}">{{ title | escape }}</h3>
+          <p>{% if editorCredit %}Edited by{% else %}By author{% endif %}: <span data-pagefind-meta="author">{{ bookAuthor | escape }}</span><br>
+            Publisher: {{ site.publisher }}<br>
+            Product Code: {{ productCode }}<br>
+            ISBN: {{ page.fileSlug }}
+          </p>
+          <div class="book-sellers">
+            <a href="{{ publisherUrl }}" class="btn btn--primary">{% if retail.backorder %}View at Mercer University Press{% else %}Buy at Mercer University Press{% endif %}</a>
+            {% if retail.bookshop %}
+              <a href="{{ retail.bookshop | escape }}" class="btn btn--primary">Buy at Bookshop.org</a>
+            {% elsif retail.amazon %}
+              <a href="{{ retail.amazon }}" class="btn btn--primary">Find at Amazon</a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </section>
+      {% if last_modified_at and showModified != false %}
+        <footer class="page__meta"><p class="page__date"><strong>{% icon "calendar-alt" %} Updated:</strong> <time datetime="{{ last_modified_at | date: '%Y-%m-%d' }}">{{ last_modified_at | date: '%B %-d, %Y' }}</time></p></footer>
+      {% endif %}
+      {% if share %}{% assign share_canonical = site.url | append: page.url %}{% render 'share.liquid', title: title, canonical: share_canonical %}{% endif %}
+      {% if bookAuthor %}{% render 'book-pagination.liquid', items: collections.books, currentUrl: page.url %}{% endif %}
+    </div>
+  </article>
+</main>

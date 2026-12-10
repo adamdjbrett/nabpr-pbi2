@@ -1,0 +1,24 @@
+# Retailer links use verified ISBN-matched listings when available.
+"9780881466492":
+  contributors: [Ryan Andrew Newson]
+  publishedOn: "2018"
+"9780881467253":
+  contributors: [Mikeal C. Parsons]
+  publishedOn: "2019-11-01"
+  bookshop: https://bookshop.org/p/books/crawford-howell-toy-mikeal-c-parsons/204a9e2b6bfd1b2e?ean=9780881467253
+"9780881467710":
+  contributors: [Amy L. Chilton, Steven R. Harmon]
+  publishedOn: "2020"
+  amazon: https://www.amazon.com/dp/0881467715
+  backorder: true
+"9780881468366":
+  contributors: [João B. Chaves]
+  publishedOn: "2022-05-02"
+  bookshop: https://bookshop.org/p/books/global-mission-of-the-jim-crow-jo-o-b-chaves/5fb0f07956cf7f6c?ean=9780881468366
+"9780881469271":
+  contributors: [Christopher L. Schelin]
+  publishedOn: "2024-05-01"
+  bookshop: https://bookshop.org/p/books/the-contestable-church-dissent-democracy-and-baptist-ecclesiology-christopher-l-schelin/bacbefe36e4d13e0?ean=9780881469271
+"9798897360567":
+  contributors: [Andrew Kim]
+  publishedOn: "2026-11-03"

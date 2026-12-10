@@ -1,0 +1,11 @@
+repo_name: adamdjbrett/nabpr-pbi2
+generator:
+  name: Build Awesome
+  version: 4.0.0-alpha.12
+theme:
+  name: Minimal Mistakes
+  version: 4.24.0
+templates: Liquid
+image_format: WebP
+search: Pagefind
+icons: Font Awesome Free SVG

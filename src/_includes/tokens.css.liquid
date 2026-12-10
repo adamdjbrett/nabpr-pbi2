@@ -1,0 +1,12 @@
+:root {
+  --share-foreground: {{ tokens.shareForeground }};
+  --layout-wide: {{ tokens.wide }};
+  --layout-edge: {{ tokens.edge }};
+  --layout-roster: {{ tokens.roster }};
+  --layout-reading: {{ tokens.reading }};
+  --layout-space: {{ tokens.space }};
+  {% for color in tokens.light %}--palette-{{ color[0] }}: {{ color[1] }};{% endfor %}
+}
+[data-theme="dark"] {
+  {% for color in tokens.dark %}--palette-{{ color[0] }}: {{ color[1] }};{% endfor %}
+}

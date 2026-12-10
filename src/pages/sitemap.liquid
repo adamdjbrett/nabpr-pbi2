@@ -1,0 +1,13 @@
+---
+title: Sitemap
+layout: archive.liquid
+permalink: /sitemap/
+sitemap: false
+---
+<p><a href="/sitemap.xml">XML sitemap</a></p>
+{% assign sitePages = collections.all | htmlPages %}
+<ul>
+  {% for item in sitePages %}
+    <li><a href="{{ item.url }}">{{ item.data.title | escape }}</a></li>
+  {% endfor %}
+</ul>

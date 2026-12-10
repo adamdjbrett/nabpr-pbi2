@@ -1,0 +1,41 @@
+---
+layout: splash.liquid
+permalink: /
+title: Perspectives on Baptist Identities
+header:
+  overlay_color: "#5e616c"
+  overlay_image: /assets/images/splash/redcharlie-sSpFDw4Id8g-unsplash-landscape.webp
+  actions:
+    - label: "About the series"
+      icon: globe
+      url: "/about/"
+excerpt: >
+  A National Association of Baptist Professors of Religion series<br />
+  that provides a place for innovative approaches to baptist topics.
+feature_row:
+  - image_path: /assets/images/splash/ian-schneider-TamMbr4okv4-unsplash.webp
+    alt: ""
+    title: "About"
+    excerpt: "About Perspectives on Baptist Identities"
+    url: "/about/"
+    btn_class: "btn--primary"
+    btn_label: "Series overview"
+  - image_path: /assets/images/splash/taylor-D9_QOTmbFAg-unsplash.webp
+    alt: ""
+    title: "Books & Authors"
+    excerpt: "The authors and books in our series."
+    url: "/books/"
+    btn_class: "btn--primary"
+    btn_label: "Browse books"
+  - image_path: /assets/images/splash/jason-goodman-vbxyFxlgpjM-unsplash.webp
+    alt: ""
+    title: "Editorial Board"
+    excerpt: "Meet our editorial board"
+    url: "/editorial-board/"
+    btn_class: "btn--primary"
+    btn_label: "Meet the board"    
+---
+
+{% render 'feature-row.liquid', features: feature_row %}
+
+{% render 'new-publication.liquid', books: collections.books %}

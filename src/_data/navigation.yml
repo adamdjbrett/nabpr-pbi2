@@ -1,0 +1,16 @@
+main:
+  - title: About
+    url: /about/
+  - title: Books
+    url: /books/
+  - title: Editorial Board
+    url: /editorial-board/
+  - title: Submissions
+    url: /submissions/
+  - title: Contact
+    url: /contact/
+  - title: Privacy Policy
+    url: /terms/
+sidebar-about:
+  - title: View our series
+    url: https://www.mupress.org/Perspectives-Baptist-Identites-C2131.aspx

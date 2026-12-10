@@ -1,0 +1,7 @@
+---
+permalink: /_redirects
+eleventyExcludeFromCollections: true
+---
+{% for image in legacyImages -%}
+{{ image[0] }} {{ image[1] }} 301
+{% endfor -%}

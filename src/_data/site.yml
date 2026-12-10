@@ -1,0 +1,20 @@
+title: Perspectives on Baptist Identities
+subtitle: An NABPR Book Series
+description: The National Association of Baptist Professors of Religion and Mercer University Press partner on the Perspectives on Baptist Identities book series.
+url: https://pbi.nabpr.org
+name: NABPR
+publisher: Mercer University Press
+publisherUrl: https://www.mupress.org/
+footer:
+  - label: Twitter
+    url: https://twitter.com/nabpr1
+    icon: twitter-square
+  - label: Facebook
+    url: https://facebook.com/nabpr
+    icon: facebook-square
+  - label: Website
+    url: https://nabpr.org/
+    icon: globe
+  - label: Feed
+    url: /feed.xml
+    icon: rss-square

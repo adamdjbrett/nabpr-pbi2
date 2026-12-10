@@ -1,0 +1,6 @@
+{
+  "layout": "single.liquid",
+  "permalink": "/board/{{ page.fileSlug }}/",
+  "tags": ["board"],
+  "share": true
+}

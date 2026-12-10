@@ -1,0 +1,16 @@
+<div class="entries-grid{% if catalog %} book-grid{% endif %}">
+  {% for item in items %}
+    <div class="grid__item">
+      <article class="archive__item{% if catalog %} h-entry{% endif %}">
+        {% if item.data.header.teaser %}
+          <div class="archive__item-teaser">
+            <img src="{% if catalog %}/assets/images/{{ item.fileSlug }}.webp{% else %}{{ item.data.header.teaser }}{% endif %}" alt="" eleventy:widths="160,240,320,480,640,960" sizes="{% if catalog %}(min-width: 64em) 16rem, (min-width: 40em) 27vw, 58vw{% else %}(min-width: 80em) 18rem, (min-width: 48em) 24vw, (min-width: 37.5em) 48vw, 94vw{% endif %}">
+          </div>
+        {% endif %}
+        <h2 class="archive__item-title no_toc"><a href="{{ item.url }}" rel="bookmark"{% if catalog %} class="u-url p-name"{% endif %}>{{ item.data.title | escape }}</a></h2>
+        {% if item.data.bookAuthor %}<p class="archive__book-author">{{ item.data.bookAuthor | escape }}</p>{% endif %}
+        {% if showExcerpts and item.data.excerpt %}<p class="archive__item-excerpt{% if catalog %} p-summary{% endif %}">{{ item.data.excerpt | strip_html | truncate: 160 | escape }}</p>{% endif %}
+      </article>
+    </div>
+  {% endfor %}
+</div>

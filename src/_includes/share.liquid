@@ -1,0 +1,7 @@
+{% assign share_url = canonical | url_encode %}
+<section class="page__share" aria-labelledby="share-title" data-pagefind-ignore>
+  <h4 class="page__share-title" id="share-title">Share on</h4>
+  <a class="btn btn--twitter" href="https://twitter.com/intent/tweet?text={{ title | url_encode }}&amp;url={{ share_url }}">{% icon "twitter", "icon-fw" %}<span> Twitter</span></a>
+  <a class="btn btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}">{% icon "facebook", "icon-fw" %}<span> Facebook</span></a>
+  <a class="btn btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}">{% icon "linkedin", "icon-fw" %}<span> LinkedIn</span></a>
+</section>

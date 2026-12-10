@@ -1,0 +1,17 @@
+---
+permalink: /assets/js/lunr/lunr-store.js
+eleventyExcludeFromCollections: true
+---
+var store = [
+  {% assign pages = collections.all | htmlPages %}
+  {% for item in pages %}
+    {
+      title: {{ item.data.title | escape | json }},
+      excerpt: {{ item.data.excerpt | default: item.data.title | escape | json }},
+      tags: [],
+      categories: [],
+      url: {{ item.url | json }},
+      teaser: {{ item.data.header.teaser | default: "" | json }}
+    }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+];

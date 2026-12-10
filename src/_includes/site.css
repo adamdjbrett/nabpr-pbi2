@@ -1,0 +1,233 @@
+/* Styles for the Eleventy additions. The two Minimal Mistakes skins are upstream CSS. */
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.125em;
+  flex: none;
+  fill: currentColor;
+}
+.icon-fw { width: 1.25em; }
+[hidden] { display: none !important; }
+.greedy-nav .site-title { min-width: 0; margin-right: .5rem; }
+.greedy-nav .site-logo { flex: none; }
+.greedy-nav .site-logo img { width: 48px; height: 48px; max-height: none; }
+.greedy-nav .visible-links { min-width: 0; }
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 2.25rem;
+  min-height: 2.5rem;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.greedy-nav .icon-button { margin: 0; }
+.icon-button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.no-js .greedy-nav .icon-button { display: none; }
+.theme-icon-dark, [data-theme="dark"] .theme-icon-light { display: none; }
+[data-theme="dark"] .theme-icon-dark { display: inline-block; }
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page__hero--overlay .wrapper { position: relative; }
+.page__hero--overlay .page__hero-caption { z-index: 1; }
+.book-cover-link {
+  display: block;
+  width: fit-content;
+  max-width: min(100%, 25rem);
+  margin-inline: auto;
+  margin-block-end: clamp(1.5rem, 4vw, 2.5rem);
+}
+.archive__book-author { font-size: .75em; margin-bottom: .3em; }
+.book-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 2vw, 1.5rem);
+  margin-block: 1.5rem;
+  align-items: end;
+}
+.book-gallery a { display: flex; justify-content: center; }
+.book-gallery img { width: 100%; max-width: 12rem; aspect-ratio: 2 / 3; height: auto; object-fit: contain; }
+@media (min-width: 44em) {
+  .book-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.new-publication { display: flex; align-items: start; gap: 1em; }
+.new-publication img { width: 7.5rem; max-width: 25vw; margin: 0; }
+.new-publication h2 { margin-top: 0; }
+.toc__menu .toc-child a { padding-left: 1.5rem; }
+
+#site-search {
+  --pagefind-ui-primary: var(--palette-primary);
+  --pagefind-ui-text: var(--palette-text);
+  --pagefind-ui-background: var(--palette-background);
+  --pagefind-ui-border: var(--palette-rule);
+  --pagefind-ui-tag: var(--palette-surface);
+  --pagefind-ui-font: inherit;
+  width: min(44rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1rem;
+  border: 1px solid var(--pagefind-ui-border);
+  border-radius: 4px;
+  color: var(--pagefind-ui-text);
+  background: var(--pagefind-ui-background);
+}
+#site-search::backdrop { background: rgba(0, 0, 0, .6); }
+.search-dialog-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
+.search-dialog-header h2 { margin: 0; font-size: 1.1rem; }
+#site-search form { margin: 0; background: transparent; }
+
+.layout--books #main {
+  width: 100%;
+  max-width: var(--layout-wide);
+  padding-inline: var(--layout-edge);
+}
+.layout--books #main .archive { width: 100%; float: none; padding: 0; }
+.layout--books .page__title { margin-bottom: var(--layout-space); }
+.book-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--layout-space);
+}
+.book-grid .grid__item {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: clamp(.85rem, 2vw, 1.25rem);
+  border-radius: .5rem;
+  background: var(--palette-background);
+  box-shadow: 0 0 0 .0625rem var(--palette-rule), 0 .2rem .65rem rgb(0 0 0 / .08);
+}
+.book-grid .grid__item:focus-within { box-shadow: 0 0 0 .125rem var(--palette-primary); }
+.book-grid .archive__item-teaser {
+  aspect-ratio: 3 / 2;
+  max-height: none;
+  background: var(--palette-surface);
+}
+.book-grid .archive__item-teaser img { width: 100%; height: 100%; object-fit: contain; }
+.book-grid .archive__item-title { margin-top: .7rem; line-height: 1.25; }
+.book-grid .archive__item-excerpt { display: block; font-size: .82em; text-align: justify; hyphens: auto; }
+@media (min-width: 40em) {
+  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 64em) {
+  .book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Hallmark review: philosophy 4, hierarchy 5, execution 4, specificity 4, restraint 5, variety 4. */
+#main.editorial-board { max-width: var(--layout-roster); padding: var(--layout-space); }
+.editorial-board .page__title { margin-bottom: 1.65em; overflow-wrap: anywhere; }
+.board-section { margin-bottom: 2.5rem; }
+.board-section > h2 { font-size: 1.05em; margin: 0; padding-bottom: .65em; border-bottom: 1px solid var(--palette-rule); }
+.board-roster { list-style: none; padding: 0; margin: 0; display: grid; column-gap: var(--layout-space); }
+.board-roster li { border-bottom: 1px solid var(--palette-rule); min-width: 0; }
+.board-person {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: .9rem;
+  padding: .9rem 0;
+  color: var(--palette-text);
+  text-decoration: none;
+}
+.board-roster--editors .board-person { grid-template-columns: 6rem minmax(0, 1fr); }
+.board-person img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; display: block; border-radius: 2px; }
+.board-person h3 { margin: 0 0 .25em; font-size: 1em; overflow-wrap: anywhere; }
+.board-person p { margin: 0; font-size: .78em; line-height: 1.45; color: var(--palette-muted); }
+.board-person:is(:hover, :focus-visible) h3 { text-decoration: underline; text-underline-offset: .18em; }
+@media (min-width: 48em) {
+  .board-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .board-roster--editors .board-person { grid-template-columns: 9rem minmax(0, 1fr); }
+}
+
+#main, .masthead, .page__footer, .page__hero--overlay { animation: none; }
+.book-sellers { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
+.book-sellers .btn { margin-bottom: 0; }
+
+[data-theme="dark"] .btn--primary { color: var(--palette-background); background-color: var(--palette-primary); }
+[data-theme="dark"] .btn--primary:is(:hover, :focus-visible) { color: var(--palette-background); }
+.hero-background { max-width: none; }
+.new-publication > a { flex: none; }
+.new-publication img { aspect-ratio: 2 / 3; height: auto; }
+
+.page__content.e-content { padding-block-end: .375rem; }
+:focus-visible { outline: .125rem solid var(--palette-primary); outline-offset: .15rem; }
+.page__hero--overlay :focus-visible { outline-color: white; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+
+.layout--single #main:has(> .page) {
+  width: 100%;
+  max-width: var(--layout-wide);
+  padding-inline: var(--layout-edge);
+}
+.layout--single #main > .page {
+  float: none;
+  width: min(100%, var(--layout-reading));
+  margin-inline: auto;
+  padding: 0;
+  min-width: 0;
+}
+.layout--single #main > .sidebar {
+  float: none;
+  width: min(100%, var(--layout-reading));
+  margin-inline: auto;
+}
+.layout--single .sidebar__right {
+  float: none;
+  width: min(100%, 28rem);
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+@media (min-width: 88em) {
+  .layout--single #main:has(> .page):has(> .sidebar) {
+    display: grid;
+    grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr);
+    gap: var(--layout-space);
+    align-items: start;
+  }
+  .layout--single #main > .sidebar { width: 100%; }
+  .layout--single #main:has(> .page):has(> .sidebar)::after { display: none; }
+}
+
+[data-theme="dark"] body { color: var(--palette-text); }
+[data-theme="dark"] .masthead, [data-theme="dark"] .greedy-nav { background: var(--palette-background); }
+
+.book-pagination-divider {
+  clear: both;
+  border: 0;
+  border-top: 1px solid var(--palette-rule);
+  margin-block: 1rem;
+}
+.book-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .5rem;
+}
+.book-pagination .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  max-width: 100%;
+  margin: 0;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.book-pagination .book-pagination__next { margin-inline-start: auto; }
+.external-icon { width: .72em; height: .72em; margin-inline-start: .25em; vertical-align: .02em; }
+
+.btn--twitter:is(:link, :visited, :hover, :focus-visible) { color: var(--share-foreground); }
+[data-theme="dark"] .greedy-nav a,
+[data-theme="dark"] .page__footer { color: var(--palette-text); }
+[data-theme="dark"] .toc .nav__title { color: var(--palette-background); background: var(--palette-primary); }

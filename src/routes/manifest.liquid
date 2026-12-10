@@ -1,0 +1,24 @@
+---
+permalink: /assets/images/site.webmanifest
+eleventyExcludeFromCollections: true
+---
+{
+  "id": "/",
+  "name": {{ site.title | json }},
+  "short_name": "Baptist Identities",
+  "description": {{ site.description | json }},
+  "lang": "{{ metadata.language }}",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "{{ tokens.light.background }}",
+  "background_color": "{{ tokens.light.background }}",
+  "icons": [
+    { "src": "/assets/images/android-chrome-192x192.webp", "sizes": "192x192", "type": "image/webp", "purpose": "any" },
+    { "src": "/assets/images/android-chrome-512x512.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any" },
+    { "src": "/assets/images/maskable-512.webp", "sizes": "512x512", "type": "image/webp", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Browse the books", "url": "/books/" }
+  ]
+}

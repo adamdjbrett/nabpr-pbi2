@@ -1,0 +1,27 @@
+{
+  "name": "nabpr-perspectives",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "buildawesome",
+    "dev": "buildawesome --serve --port=8080",
+    "check": "node scripts/check-site.mjs",
+    "webmention": "node scripts/send-webmention.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy-img": "7.1.1",
+    "@awesome.me/buildawesome": "4.0.0-alpha.12",
+    "cheerio": "1.2.0",
+    "clean-css": "5.3.3",
+    "html-minifier-terser": "7.2.0",
+    "js-yaml": "4.3.3",
+    "markdown-it": "14.2.0",
+    "markdown-it-anchor": "9.2.0",
+    "pagefind": "1.6.0",
+    "purgecss": "9.1.0",
+    "terser": "5.51.2"
+  }
+}

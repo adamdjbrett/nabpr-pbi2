@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Minimal Mistakes 4.24.0 by Michael Rose. MIT License. -->
+<html lang="{{ metadata.language }}" class="no-js" prefix="zotero: http://www.zotero.org/namespaces/export#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/webp" href="/assets/images/favicon-16x16.webp" sizes="16x16">
+  <link rel="icon" type="image/webp" href="/assets/images/favicon-32x32.webp" sizes="32x32">
+  <link rel="icon" type="image/webp" href="/assets/images/favicon.webp" sizes="48x48">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon-180x180-precomposed.png" sizes="180x180">
+  <link rel="mask-icon" href="/assets/images/safari-pinned-tab.svg" color="{{ tokens.dark.background }}">
+  <link rel="manifest" href="/assets/images/site.webmanifest">
+  <meta name="theme-color" content="{{ tokens.light.background }}">
+  {% assign description = excerpt | default: site.description | strip_html | strip_newlines | strip %}
+  {% assign canonical = site.url | append: page.url %}
+  <title>{{ title | default: site.title | escape }}{% unless page.url == '/' %} - {{ site.title | escape }}{% endunless %}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="generator" content="{{ generator }}">
+  <link rel="me" href="https://proven.lol/81d1ed">
+  {% for profile in metadata.organization.profiles %}<link rel="me" href="{{ profile }}">
+  {% endfor %}
+  <link rel="author" type="text/plain" href="/humans.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  {% for feed in metadata.feeds %}<link rel="alternate" type="{{ feed.type }}" title="{{ site.title | escape }} · {{ feed.title }}" href="{{ feed.path }}">
+  {% endfor %}
+  {% if indieauthMetadata %}<link rel="indieauth-metadata" href="{{ indieauthMetadata | escape }}">{% endif %}
+  {% if webmentionEndpoint %}<link rel="webmention" href="{{ webmentionEndpoint | escape }}">{% endif %}
+  {% assign bibliographic = books[page.fileSlug] %}
+  {% render 'citations.liquid', title: title, description: description, site: site, metadata: metadata, canonical: canonical, bibliographic: bibliographic, isbn: page.fileSlug, edited: editorCredit, lastModified: last_modified_at %}
+  <script type="application/ld+json">{{ page.url | schema: title, description, site, metadata, collections.books }}</script>
+  <meta property="og:title" content="{{ title | default: site.title | escape }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  {% if bookAuthor %}
+    {% assign cover = '/assets/images/' | append: page.fileSlug | append: '.webp' %}
+    <meta property="og:image" content="{{ site.url }}{{ cover }}">
+    <link rel="cite-as" href="{{ canonical }}">
+    <link rel="type" href="https://schema.org/Book">
+    <link rel="author" href="{{ site.url }}">
+    <link rel="describedby" type="application/ld+json" profile="https://schema.org/" href="{{ page.url }}metadata.json">
+  {% elsif header.overlay_image or header.teaser %}
+    {% assign social_image = header.overlay_image | default: header.teaser %}
+    <meta property="og:image" content="{{ site.url }}{{ social_image }}">
+  {% endif %}
+  {% if page.url == '/404.html' or noindex %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="describedby" type="application/ld+json" href="/metadata.json">
+  <style>{% render 'tokens.css.liquid', tokens: tokens %}__PBI_CRITICAL__</style>
+  <style id="dark-critical" media="(prefers-color-scheme: dark)">__PBI_DARK_CRITICAL__</style>
+  <link rel="preload" href="/assets/css/main.css" as="style" fetchpriority="low" onload="this.rel='stylesheet'">
+  <link rel="preload" id="dark-skin" href="/assets/css/dark.css" as="style" fetchpriority="low" onload="this.rel='stylesheet'" media="(prefers-color-scheme: dark)">
+  <noscript>
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/dark.css" media="(prefers-color-scheme: dark)">
+  </noscript>
+  <script>{% render 'theme-init.liquid' %}</script>
+  <script defer src="/assets/js/site.js"></script>
+  {% if analyticsId %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ analyticsId }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "{{ analyticsId }}");
+  </script>{% endif %}
+</head>
+<body class="layout--{{ layoutClass | default: 'single' }}{% if classes %} {{ classes }}{% endif %}">
+  <nav class="skip-links" aria-label="Skip links">
+    <ul>
+      <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+      <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+      <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+    </ul>
+  </nav>
+  {% render 'masthead.liquid', site: site, links: navigation.main, path: page.url %}
+  <div class="initial-content"{% if page.url != '/404.html' and sitemap != false %} data-pagefind-body{% else %} data-pagefind-ignore="all"{% endif %}>
+    {{ content }}
+  </div>
+  <div id="footer" class="page__footer" tabindex="-1">
+    <footer>
+      <div class="page__footer-follow">
+        <ul class="social-icons">
+          <li><strong>Follow:</strong></li>
+          {% for link in site.footer %}
+            <li><a href="{{ link.url }}" rel="{% unless link.url == '/feed.xml' %}me {% endunless %}nofollow noopener noreferrer">{% icon link.icon, "icon-fw" %} {{ link.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="page__footer-copyright h-card" data-pagefind-ignore>&copy; {{ 'now' | date: '%Y' }} <a class="u-url u-uid" rel="me" href="/" hidden>Series homepage</a><a class="p-name u-url" href="{{ metadata.organization.url }}">{{ site.name }}</a><img hidden class="u-photo" src="/assets/images/favicon.webp" alt="" eleventy:ignore>. Powered by <a href="https://github.com/11ty/buildawesome/releases/tag/v4.0.0-alpha.12">{{ generator }}</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/">Minimal Mistakes</a>.</div>
+    </footer>
+  </div>
+  <dialog id="site-search" aria-labelledby="search-title">
+    <div class="search-dialog-header">
+      <h2 id="search-title">Search the site</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="Close search">{% icon "times" %}</button></form>
+    </div>
+    <div id="pagefind-search"></div>
+  </dialog>
+</body>
+</html>

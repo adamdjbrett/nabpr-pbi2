@@ -1,0 +1,9 @@
+---
+pagination:
+  data: collections.books
+  size: 1
+  alias: book
+permalink: "{{ book.url }}metadata.json"
+eleventyExcludeFromCollections: true
+---
+{{ book.url | schema: book.data.title, book.data.excerpt, site, metadata, collections.books }}

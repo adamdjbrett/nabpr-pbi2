@@ -1,0 +1,13 @@
+{% if header.overlay_image %}
+<div class="page__hero--overlay"{% if header.overlay_color %} style="background-color: {{ header.overlay_color }}"{% endif %}>
+  <img class="hero-background" src="{{ header.overlay_image }}" alt="" eleventy:widths="480,768,1024,1440,1920,2560" sizes="100vw" loading="eager" decoding="sync" fetchpriority="high">
+  <div class="wrapper">
+    <h1 id="page-title" class="page__title">{{ title | escape }}</h1>
+    {% if tagline or excerpt %}<p class="page__lead">{{ tagline | default: excerpt | inlineMarkdown }}</p>{% endif %}
+    {% if header.actions.size > 0 %}
+      <p>{% for action in header.actions %}<a href="{{ action.url }}" class="btn btn--light-outline btn--large">{% if action.icon %}{% icon action.icon %} {% endif %}{{ action.label | escape }}</a>{% endfor %}</p>
+    {% endif %}
+  </div>
+  {% if header.caption %}<span class="page__hero-caption">{{ header.caption | inlineMarkdown }}</span>{% endif %}
+</div>
+{% endif %}

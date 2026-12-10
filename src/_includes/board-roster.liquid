@@ -1,0 +1,13 @@
+<ul class="board-roster{% if lead %} board-roster--editors{% endif %}">
+  {% for member in members %}
+    <li>
+      <a class="board-person" href="{{ member.url }}">
+        <img src="{{ member.data.portrait }}" alt="" eleventy:widths="120,240,360,480" sizes="{% if lead %}(min-width: 48em) 9rem, 6rem{% else %}5rem{% endif %}">
+        <div class="board-person__info">
+          <h3>{{ member.data.title | escape }}</h3>
+          {% if member.data.excerpt %}<p>{{ member.data.excerpt | escape }}</p>{% endif %}
+        </div>
+      </a>
+    </li>
+  {% endfor %}
+</ul>

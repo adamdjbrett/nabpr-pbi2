@@ -1,0 +1,11 @@
+---
+permalink: /feed/twtxt.txt
+eleventyExcludeFromCollections: true
+---
+# nick = nabpr-pbi
+# url = {{ site.url }}/feed/twtxt.txt
+# description = {{ site.description }}
+{% assign announced = collections.books | where: 'data.announce', true | sort: 'data.announcementDate' -%}
+{% for book in announced -%}
+{{ book.data.announcementDate }}T06:00:00Z	{{ book.data.title }} by {{ book.data.bookAuthor }}. {{ site.url }}{{ book.url }}
+{% endfor -%}

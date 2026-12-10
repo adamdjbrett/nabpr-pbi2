@@ -1,0 +1,26 @@
+---
+permalink: /feed/feed.json
+eleventyExcludeFromCollections: true
+---
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": {{ site.title | json }},
+  "description": {{ site.description | json }},
+  "home_page_url": "{{ site.url }}/",
+  "feed_url": "{{ site.url }}/feed/feed.json",
+  "language": "{{ metadata.language }}",
+  "authors": [{ "name": {{ metadata.organization.name | json }}, "url": "{{ metadata.organization.url }}" }],
+  "items": [
+    {% assign announced = collections.books | where: 'data.announce', true | sort: 'data.announcementDate' | reverse %}
+    {% for book in announced %}
+    {
+      "id": "{{ site.url }}{{ book.url }}",
+      "url": "{{ site.url }}{{ book.url }}",
+      "title": {{ book.data.title | json }},
+      "content_text": {{ book.data.excerpt | json }},
+      "date_published": "{{ book.data.announcementDate }}T06:00:00Z",
+      "image": "{{ site.url }}/assets/images/{{ book.fileSlug }}.webp"
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}

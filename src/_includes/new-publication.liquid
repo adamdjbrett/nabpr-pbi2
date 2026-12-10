@@ -1,0 +1,11 @@
+{% assign book = books | where: 'data.announce', true | first %}
+{% if book %}
+<section class="feature__wrapper new-publication" aria-labelledby="new-publication" data-pagefind-ignore>
+  <a href="{{ book.url }}" tabindex="-1" aria-hidden="true"><img src="/assets/images/{{ book.fileSlug }}.webp" alt="" eleventy:widths="120,240,360" sizes="(max-width: 30em) 25vw, 7.5rem"></a>
+  <div>
+    <h2 id="new-publication">New publication from Mercer University Press</h2>
+    <p><a href="{{ book.url }}"><em>{{ book.data.title | escape }}</em></a> by {{ book.data.bookAuthor | escape }}</p>
+    <p>{{ book.data.excerpt | escape }}</p>
+  </div>
+</section>
+{% endif %}

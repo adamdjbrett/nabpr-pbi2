@@ -1,0 +1,25 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  {% assign announced = collections.books | where: 'data.announce', true | sort: 'data.announcementDate' | reverse %}
+  {% assign latest = announced | first %}
+  <id>{{ site.url }}/</id>
+  <title>{{ site.title | escape }}</title>
+  <subtitle>{{ site.subtitle | escape }}</subtitle>
+  <link href="{{ site.url }}/feed.xml" rel="self"/>
+  <link href="{{ site.url }}/"/>
+  <updated>{{ latest.data.announcementDate | date: '%Y-%m-%dT00:00:00Z' }}</updated>
+  <author><name>{{ site.name }}</name></author>
+  {% for book in announced %}
+  <entry>
+    <id>{{ site.url }}{{ book.url }}</id>
+    <title>{{ book.data.title | escape }}</title>
+    <link href="{{ site.url }}{{ book.url }}"/>
+    <updated>{{ book.data.announcementDate | date: '%Y-%m-%dT00:00:00Z' }}</updated>
+    <summary>{{ book.data.excerpt | escape }}</summary>
+  </entry>
+  {% endfor %}
+</feed>

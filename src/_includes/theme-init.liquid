@@ -1,0 +1,36 @@
+document.documentElement.classList.remove("no-js");
+const colorPreference = matchMedia("(prefers-color-scheme: dark)");
+const darkStyles = document.querySelectorAll("#dark-critical, #dark-skin");
+
+let chosenTheme;
+try {
+  chosenTheme = localStorage.getItem("pbi-theme");
+} catch {
+  // The theme can still be changed when browser storage is unavailable.
+}
+
+function applyTheme() {
+  const theme = chosenTheme || (colorPreference.matches ? "dark" : "light");
+  darkStyles.forEach((style) => { style.media = theme === "dark" ? "all" : "not all"; });
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme;
+  document.querySelector("#theme-toggle")?.setAttribute(
+    "aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+  );
+}
+
+applyTheme();
+colorPreference.addEventListener("change", applyTheme);
+
+document.addEventListener("DOMContentLoaded", () => {
+  applyTheme();
+  document.querySelector("#theme-toggle").addEventListener("click", () => {
+    chosenTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem("pbi-theme", chosenTheme);
+    } catch {
+      // The current page retains the selected theme.
+    }
+    applyTheme();
+  });
+});

@@ -1,0 +1,5 @@
+<div class="book-gallery" aria-label="Books in the series">
+  {% for book in books %}
+    <a href="{{ book.url }}"><img src="/assets/images/{{ book.fileSlug }}.webp" alt="Cover of {{ book.data.title | escape }}" eleventy:widths="160,240,320,480,640" sizes="(min-width: 48em) 12rem, 43vw"></a>
+  {% endfor %}
+</div>

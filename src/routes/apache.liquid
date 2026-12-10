@@ -1,0 +1,15 @@
+---
+permalink: /.htaccess
+eleventyExcludeFromCollections: true
+---
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_USER_AGENT} ({{ bots | sort_natural | uniq | join: "|" }}) [NC]
+RewriteRule ^ - [F]
+</IfModule>
+<IfModule mod_alias.c>
+{% for image in legacyImages -%}
+Redirect 301 {{ image[0] }} {{ image[1] }}
+{% endfor -%}
+</IfModule>

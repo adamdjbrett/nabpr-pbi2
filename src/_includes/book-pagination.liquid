@@ -1,0 +1,22 @@
+{% for book in items %}
+  {% if book.url == currentUrl %}
+    {% assign nextBook = items[forloop.index] %}
+    {% break %}
+  {% endif %}
+  {% assign previousBook = book %}
+{% endfor %}
+<hr class="book-pagination-divider">
+<nav class="book-pagination" aria-label="More books in the series" data-pagefind-ignore>
+  {% if previousBook %}
+    {% assign previousTitle = previousBook.data.title | split: ':' | first %}
+    <a class="btn btn--primary" rel="prev" href="{{ previousBook.url }}" aria-label="Previous book: {{ previousTitle | escape }}">
+      <span aria-hidden="true">←</span> {{ previousTitle | escape }}
+    </a>
+  {% endif %}
+  {% if nextBook %}
+    {% assign nextTitle = nextBook.data.title | split: ':' | first %}
+    <a class="btn btn--primary book-pagination__next" rel="next" href="{{ nextBook.url }}" aria-label="Next book: {{ nextTitle | escape }}">
+      {{ nextTitle | escape }} <span aria-hidden="true">→</span>
+    </a>
+  {% endif %}
+</nav>

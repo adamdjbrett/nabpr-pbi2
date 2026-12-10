@@ -1,0 +1,20 @@
+shareForeground: "#111820"
+wide: 88rem
+edge: clamp(1rem, 4vw, 3rem)
+roster: 64rem
+reading: 76ch
+space: clamp(1rem, 2.5vw, 2rem)
+light:
+  background: "#fff"
+  text: "#363c43"
+  primary: "#2e363c"
+  muted: "#545e65"
+  rule: "#d5dadd"
+  surface: "#f2f3f3"
+dark:
+  background: "#252a34"
+  text: "#eaeaea"
+  primary: "#8ddcdf"
+  muted: "#c5c9ce"
+  rule: "#51555d"
+  surface: "#363b45"

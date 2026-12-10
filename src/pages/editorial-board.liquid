@@ -1,0 +1,17 @@
+---
+title: Editorial Board
+layout: default.liquid
+permalink: /editorial-board/
+layoutClass: editorial-board
+---
+<main id="main" tabindex="-1" class="editorial-board">
+  <h1 id="page-title" class="page__title">Editorial Board</h1>
+  <section class="board-section" aria-labelledby="co-editors">
+    <h2 id="co-editors">Co-editors</h2>
+    {% render 'board-roster.liquid', members: collections.editors, lead: true %}
+  </section>
+  <section class="board-section" aria-labelledby="board-members">
+    <h2 id="board-members">Board members</h2>
+    {% render 'board-roster.liquid', members: collections.board %}
+  </section>
+</main>

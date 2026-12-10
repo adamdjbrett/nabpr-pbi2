@@ -1,0 +1,6 @@
+{
+  "layout": "single.liquid",
+  "permalink": "/books/{{ page.fileSlug }}/",
+  "tags": ["book"],
+  "share": true
+}

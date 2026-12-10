@@ -1,0 +1,36 @@
+language: en-US
+organization:
+  id: https://nabpr.org#organization
+  websiteId: https://nabpr.org#website
+  name: National Association of Baptist Professors of Religion
+  alternateName: NABPR
+  url: https://nabpr.org
+  logo: https://nabpr.org/assets/img/logo.png
+  foundingDate: "1972"
+  profiles:
+    - https://x.com/nabpr1
+    - https://www.facebook.com/nabpr
+    - https://www.linkedin.com/company/national-association-of-baptist-professors-of-religion/
+series:
+  topics:
+    - Baptist identity
+    - Baptist history
+    - Baptist theology
+  catalog: https://www.mupress.org/Perspectives-Baptist-Identites-C2131.aspx
+  publicationPlace: Macon, Georgia
+feeds:
+  - path: /feed.xml
+    type: application/atom+xml
+    title: Atom
+  - path: /feed/feed.json
+    type: application/feed+json
+    title: JSON Feed
+  - path: /feed/twtxt.txt
+    type: text/plain
+    title: twtxt
+credits:
+  manager: Adam DJ Brett
+  managerUrl: https://adamdjbrett.com
+  themeName: Minimal Mistakes 4.24.0
+  themeUrl: https://github.com/mmistakes/minimal-mistakes/tree/4.24.0
+  themeAuthor: Michael Rose

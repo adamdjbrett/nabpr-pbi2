@@ -1,0 +1,41 @@
+<link rel="schema.DC" href="https://purl.org/dc/elements/1.1/">
+<link rel="schema.DCTERMS" href="https://purl.org/dc/terms/">
+<meta name="DC.title" content="{{ title | escape }}">
+<meta name="DC.description" content="{{ description | escape }}">
+<meta name="DC.publisher" content="{% if bibliographic %}{{ site.publisher }}{% else %}{{ metadata.organization.name }}{% endif %}">
+<meta name="DC.type" content="Text">
+<meta name="DC.format" content="text/html">
+<meta name="DC.identifier" content="{{ canonical }}">
+<meta name="DC.language" content="{{ metadata.language }}">
+<meta name="DCTERMS.isPartOf" content="{{ site.url }}/#series">
+{% for topic in metadata.series.topics %}<meta name="DC.subject" content="{{ topic }}">{% endfor %}
+{% if lastModified %}<meta name="DCTERMS.modified" content="{{ lastModified | date: '%Y-%m-%d' }}">{% endif %}
+{% if bibliographic %}
+  <meta property="zotero:itemType" content="book">
+  <meta name="zotero:series" content="{{ site.title }}">
+  <meta name="zotero:ISBN" content="{{ isbn }}">
+  <meta name="DC.identifier" content="urn:isbn:{{ isbn }}">
+  <meta name="DC.date" content="{{ bibliographic.publishedOn }}">
+  <meta name="DCTERMS.issued" content="{{ bibliographic.publishedOn }}">
+  {% for contributor in bibliographic.contributors %}
+    {% if edited %}
+      <meta name="DC.contributor" content="{{ contributor | escape }}">
+      <meta name="zotero:editor" content="{{ contributor | escape }}">
+      <meta name="citation_editor" content="{{ contributor | escape }}">
+    {% else %}
+      <meta name="DC.creator" content="{{ contributor | escape }}">
+      <meta name="citation_author" content="{{ contributor | escape }}">
+    {% endif %}
+  {% endfor %}
+  <meta name="citation_title" content="{{ title | escape }}">
+  <meta name="citation_isbn" content="{{ isbn }}">
+  <meta name="citation_publisher" content="{{ site.publisher }}">
+  <meta name="citation_publication_date" content="{{ bibliographic.publishedOn | replace: '-', '/' }}">
+  <meta name="citation_fulltext_html_url" content="{{ canonical }}">
+  <meta name="citation_public_url" content="{{ canonical }}">
+  <meta name="citation_language" content="{{ metadata.language }}">
+  <meta name="prism.genre" content="book">
+  <meta name="prism.publicationName" content="{{ site.title | escape }}">
+{% else %}
+  <meta name="DC.creator" content="{{ metadata.organization.name }}">
+{% endif %}

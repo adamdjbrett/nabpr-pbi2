@@ -1,3 +1,4 @@
+[![Netlify Status](https://api.netlify.com/api/v1/badges/84c914b6-a51e-4602-a1d6-980e5b9f7373/deploy-status)](https://app.netlify.com/projects/nabpr-perspectives/deploys)
 # Perspectives on Baptist Identities
 
 The NABPR series website uses Build Awesome (Eleventy) 4.0.0-alpha.12, Liquid, plain CSS compiled from Minimal Mistakes 4.24.0, Pagefind, and a local Font Awesome SVG sprite.

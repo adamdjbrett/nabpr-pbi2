@@ -11,6 +11,8 @@ const documentAt = (path) => load(read(path));
 const home = read("index.html");
 assert.ok(!home.includes("<!--"), "Homepage contains an HTML comment");
 assert.ok([...home.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].every((match) => !match[1].includes("/*")));
+assert.equal(load(home)('link[href="/assets/css/main.css"], link[href="/assets/css/dark.css"]').length, 0,
+  "Homepage requests the full theme stylesheets alongside its inline CSS");
 assert.ok(read("assets/css/main.css").includes("Copyright 2013-2020 Michael Rose"));
 const redirects = new Map(read("_redirects").trim().split("\n").map((line) => line.trim().split(/\s+/)));
 const pages = [...files].filter((path) => path.endsWith(".html"));

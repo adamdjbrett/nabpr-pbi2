@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  {% unless eleventy.env.runMode == 'serve' %}<link rel="preconnect" href="https://static.cloudflareinsights.com" crossorigin>{% endunless %}
   <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/webp" href="/assets/images/favicon-16x16.webp" sizes="16x16">
   <link rel="icon" type="image/webp" href="/assets/images/favicon-32x32.webp" sizes="32x32">
@@ -54,12 +55,14 @@
   <link rel="describedby" type="application/ld+json" href="/metadata.json">
   <style>{% render 'tokens.css.liquid', tokens: tokens %}__PBI_CRITICAL__</style>
   <style id="dark-critical" media="(prefers-color-scheme: dark)">__PBI_DARK_CRITICAL__</style>
+  {% unless page.url == '/' %}
   <link rel="preload" href="/assets/css/main.css" as="style" fetchpriority="low" onload="this.rel='stylesheet'">
   <link rel="preload" id="dark-skin" href="/assets/css/dark.css" as="style" fetchpriority="low" onload="this.rel='stylesheet'" media="(prefers-color-scheme: dark)">
   <noscript>
     <link rel="stylesheet" href="/assets/css/main.css">
     <link rel="stylesheet" href="/assets/css/dark.css" media="(prefers-color-scheme: dark)">
   </noscript>
+  {% endunless %}
   <script>{% render 'theme-init.liquid' %}</script>
   <script defer src="/assets/js/site.js"></script>
   {% if analyticsId %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ analyticsId }}"></script>

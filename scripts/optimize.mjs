@@ -45,7 +45,8 @@ export function addOptimization(config) {
       if (hostname === "nabpr.org" || hostname.endsWith(".nabpr.org") || $(anchor).closest(".page__share, .page__footer").length) return;
       $(anchor).append('<svg class="icon external-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/font-awesome.svg#external-link-alt"></use></svg>');
     });
-    if (this.page.url === "/") {
+    const isHome = this.page.url === "/";
+    if (isHome) {
       const symbols = new Set();
       $('use[href^="/assets/icons/font-awesome.svg#"]').each((_, node) => {
         const id = node.attribs.href.split("#")[1];
@@ -57,8 +58,16 @@ export function addOptimization(config) {
     }
     content = $.html();
     const [theme, site, dark] = styles;
+    const cssContent = [{ raw: content, extension: "html" }];
+    if (isHome) {
+      // Pagefind renders its search form and results only when the dialog opens.
+      cssContent.push({
+        raw: '<form class="pagefind-ui__form"><input type="search" placeholder="Search"><ol><li><a><mark></mark></a></li></ol></form>',
+        extension: "html",
+      });
+    }
     const critical = await new PurgeCSS().purge({
-      content: [{ raw: content, extension: "html" }],
+      content: cssContent,
       css: [{ raw: theme + "\n" + site }, { raw: dark }],
       fontFace: true,
       keyframes: true,
@@ -71,7 +80,7 @@ export function addOptimization(config) {
       collapseWhitespace: true,
       conservativeCollapse: true,
       removeComments: true,
-      ignoreCustomComments: this.page.url === "/" ? [] : [/^\.example$/],
+      ignoreCustomComments: isHome ? [] : [/^\.example$/],
       minifyCSS: (source) => minifyCSS(source),
       minifyJS: true,
     }));

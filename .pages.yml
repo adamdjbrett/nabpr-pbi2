@@ -1,0 +1,164 @@
+---
+media:
+  input: src/assets/images
+  output: "/assets/images"
+content:
+- name: books
+  label: Books
+  path: src/books
+  type: collection
+  filename: "{primary}.md"
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: excerpt
+    label: Excerpt
+    type: text
+  - name: header
+    label: Header
+    type: object
+    fields:
+    - name: teaser
+      type: image
+    - name: image
+      type: image
+  - name: bookAuthor
+    label: Book author
+    type: string
+  - name: editorCredit
+    label: Editor credit
+    type: boolean
+  - name: order
+    label: Order
+    type: number
+  - name: productCode
+    label: Product code
+    type: string
+  - name: year
+    label: Year
+    type: string
+  - name: publisherUrl
+    label: Publisher url
+    type: string
+  - name: announce
+    label: Announce
+    type: boolean
+  - name: announcementDate
+    label: Announcement date
+    type: date
+  - name: body
+    type: rich-text
+    label: Body
+    options:
+      preserve:
+      - start: "{{"
+        end: "}}"
+      - start: "{%"
+        end: "%}"
+- name: board
+  label: Board
+  path: src/board
+  type: collection
+  filename: "{primary}.md"
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: excerpt
+    label: Excerpt
+    type: text
+  - name: portrait
+    label: Portrait
+    type: image
+  - name: header
+    label: Header
+    type: object
+    fields:
+    - name: teaser
+      type: image
+    - name: image
+      type: image
+  - name: order
+    label: Order
+    type: number
+  - name: body
+    type: rich-text
+    label: Body
+    options:
+      preserve:
+      - start: "{{"
+        end: "}}"
+      - start: "{%"
+        end: "%}"
+- name: editors
+  label: Editors
+  path: src/editors
+  type: collection
+  filename: "{primary}.md"
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: excerpt
+    label: Excerpt
+    type: text
+  - name: portrait
+    label: Portrait
+    type: image
+  - name: header
+    label: Header
+    type: object
+    fields:
+    - name: teaser
+      type: image
+    - name: image
+      type: image
+  - name: order
+    label: Order
+    type: number
+  - name: body
+    type: rich-text
+    label: Body
+    options:
+      preserve:
+      - start: "{{"
+        end: "}}"
+      - start: "{%"
+        end: "%}"
+- name: pages
+  label: Pages
+  path: src/pages
+  type: collection
+  filename: "{primary}.md"
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: excerpt
+    label: Excerpt
+    type: text
+  - name: permalink
+    label: Permalink
+    type: string
+  - name: tagline
+    label: Tagline
+    type: string
+  - name: noindex
+    label: Noindex
+    type: boolean
+  - name: toc
+    label: Toc
+    type: boolean
+  - name: showModified
+    label: Show modified
+    type: boolean
+  - name: body
+    type: rich-text
+    label: Body
+    options:
+      preserve:
+      - start: "{{"
+        end: "}}"
+      - start: "{%"
+        end: "%}"

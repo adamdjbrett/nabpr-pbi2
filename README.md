@@ -1,3 +1,5 @@
+[![Deploy to xmit](https://github.com/adamdjbrett/nabpr-pbi2/actions/workflows/xmit-deploy.yml/badge.svg?branch=main)](https://github.com/adamdjbrett/nabpr-pbi2/actions/workflows/xmit-deploy.yml)
+
 [![Netlify Status](https://api.netlify.com/api/v1/badges/84c914b6-a51e-4602-a1d6-980e5b9f7373/deploy-status)](https://app.netlify.com/projects/nabpr-perspectives/deploys)
 # Perspectives on Baptist Identities
 
@@ -29,3 +31,5 @@ For actual replies, set `inReplyTo.url`, `inReplyTo.title`, and `publishedOn` in
 Register the live domain with an IndieAuth provider and a receiver such as [Webmention.io](https://webmention.io/) to activate those services. Set `PBI_INDIEAUTH_METADATA` and `PBI_WEBMENTION_ENDPOINT` to the provisioned HTTPS endpoints. To display approved mentions, add `src/_data/webmentions.yml` keyed by the receiving page’s path, with each item’s `title` and `url`. Run [IndieWebify.me](https://indiewebify.me/) against the public site after deployment to verify reciprocal identity links and end-to-end mentions.
 
 Published license information is available at `/credits.txt`.
+
+Thanks to [xmit.co](https://xmit.co) for hosting.

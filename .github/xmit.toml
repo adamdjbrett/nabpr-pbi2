@@ -1,0 +1,6 @@
+404 = "404.html"
+
+[[redirects]]
+from = "^/admin(/(index[.]html)?)?$"
+to = "https://app.pagescms.org/github/adamdjbrett/nabpr-pbi2/main"
+permanent = true

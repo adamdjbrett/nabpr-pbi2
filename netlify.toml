@@ -4,3 +4,23 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Keep editor bookmarks working while the public site moves to xmit.
+
+[[redirects]]
+  from = "/admin"
+  to = "https://app.pagescms.org/github/adamdjbrett/nabpr-pbi2/main"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/admin/"
+  to = "https://app.pagescms.org/github/adamdjbrett/nabpr-pbi2/main"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/admin/index.html"
+  to = "https://app.pagescms.org/github/adamdjbrett/nabpr-pbi2/main"
+  status = 301
+  force = true
